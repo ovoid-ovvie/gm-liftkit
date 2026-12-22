@@ -1,7 +1,7 @@
 /// @desc Returns the boolean b as a string according to its value.
 /// @param {Bool} b
-/// @param {Bool} [true_label] String to return if b is true.
-/// @param {Bool} [false_label] String to return if b is false.
+/// @param {String} [true_label] String to return if b is true.
+/// @param {String} [false_label] String to return if b is false.
 /// @returns {String}
 /// @pure
 function bool_stringify 
@@ -31,7 +31,7 @@ function bool_stringify
 /// @pure
 function string_contains(substr, str, case_sensitive = LK_STRING_CONTAINS_CASE_SENSITIVE_DEFAULT)
 {
-	if ( !case_sensitive )
+	if ( case_sensitive )
 	{
 		return ( string_pos(substr, str) != 0 );
 	}
@@ -244,7 +244,7 @@ function string_reverse(str)
 		array_push(store, string_char_at(str, index));
 		index--;
 	}
-	return ( string_concat_ext(store) );
+	return ( string_concat_ext(store, "") );
 }
 
 /// @desc Removes all escape characters from str and returns the adjusted value. Ignores Unicode, hex literal, and octal Unicode.
@@ -406,7 +406,7 @@ function stringdist_find_closest(str, threshold = LK_STRINGDIST_FIND_CLOSEST_THR
 /// @param {String|Array<String>} ...targets One or more strings or arrays of strings to search through.
 /// @returns {String}
 /// @pure
-function stringdist_find_closest_multi(str, threshold = LK_STRINGIDST_FIND_CLOSEST_MULTI_THRESHOLD_DEFAULT)
+function stringdist_find_closest_multi(str, threshold = LK_STRINGDIST_FIND_CLOSEST_MULTI_THRESHOLD_DEFAULT)
 {
 	if ( argument_count <= 2 )
 	{

@@ -56,6 +56,7 @@ function array_flatten(array)
         else
         {
             _store[_count] = array[i];
+            _count++;
         }
     }
     return _store;
@@ -109,7 +110,8 @@ function array_pop_random(array, offset = 0, length = undefined)
 	
 	if ( length < 0 )
 	{
-		length = min(offset + 1, length);
+		length = min(offset + 1, -length);
+		offset -= length - 1;
 	}
 	
 	length = min(_array_length - offset, length);
@@ -131,11 +133,11 @@ function array_pop_random(array, offset = 0, length = undefined)
 /// @pure
 function array_cull(array, limit)
 {
-	var _length = array_length(array);
-	if ( _length <= limit )
+	if ( limit < 0 )
 	{
-		return array;
+		return [];
 	}
+	var _length = array_length(array);
 	var _store = variable_clone(array);
 	if ( _length > limit )
 	{
@@ -150,6 +152,11 @@ function array_cull(array, limit)
 /// @param {Real} limit The limit to impose.
 function array_cull_ext(array, limit)
 {
+	if ( limit < 0 )
+	{
+		array_resize(array, 0);
+		return;
+	}
 	var _length = array_length(array);
 	if ( _length > limit )
 	{
@@ -228,6 +235,11 @@ function array_insert_ext(dest, index, source, offset = 0, length = undefined)
 /// @param {Any|Array<Any>} ...values One or more values or arrays of values.
 function array_push_cull(array, limit)
 {
+	if ( limit < 0 )
+	{
+		array_resize(array, 0);
+		return;
+	}
 	var _length = array_length(array);
     for (var i = 2; i < argument_count; i++)
     {
@@ -249,7 +261,7 @@ function array_push_cull(array, limit)
 
     if ( _length > limit )
     {
-        var _toRemove = _length - limit;
+        var _toRemove = min(_length, _length - limit);
         array_delete(array, 0, _toRemove);
     }
 }
@@ -260,6 +272,10 @@ function array_push_cull(array, limit)
 /// @param {Any|Array<Any>} ...values One or more values or arrays of values.
 function array_push_limit(array, limit)
 {
+	if ( limit <= 0 )
+	{
+		return;
+	}
 	var _len = array_length(array);
 	for (var i = 2; i < argument_count && _len < limit; i++)
 	{

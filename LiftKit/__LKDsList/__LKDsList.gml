@@ -26,7 +26,7 @@ function ds_list_add_from_array(list, array)
 {
     var _offset = ds_list_size(list);
     var _length = array_length(array);
-    for (var i = _length - 1; i >= 0; i--) {
+    for (var i = 0; i < _length; i++) {
         list[| _offset + i] = array[i];
     }
 }

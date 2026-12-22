@@ -9,14 +9,15 @@ Utilities for working with DS Maps alongside structs.
 [source](../LiftKit/__LKDsMap/__LKDsMap.gml#L6)
 
 ```gml
-ds_map_to_struct(map)
+ds_map_to_struct(map, destroy = LK_DS_MAP_TO_STRUCT_DESTROY_DEFAULT)
 ```
 
-Converts a DS Map to a struct and returns it. The DS Map is not destroyed.
+Converts a DS Map to a struct and returns it. Optionally destroys the DS Map after converting it.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `map` | `Id.DsMap` | The DS Map to convert. |
+| `destroy` | `Bool` | *Optional.* Whether to destroy `map` after converting it. Defaults to `LK_DS_MAP_TO_STRUCT_DESTROY_DEFAULT` (`false`). |
 
 **Returns:** `Struct`
 

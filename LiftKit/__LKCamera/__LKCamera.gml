@@ -1,6 +1,6 @@
 /// @desc Returns the centre point of the given camera's view as an array of [x, y].
 /// @param {Id.Camera} cam_id The camera to get the centre of.
-/// @returns {Array<Real>}
+/// @returns {Struct}
 /// @pure
 function camera_get_centre(cam_id)
 {

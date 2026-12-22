@@ -22,6 +22,14 @@ Defaults for [`audio_play_sound_range`](LKAudio.md#audio_play_sound_range).
 #macro LK_AUDIO_PLAY_SOUND_RANGE_GAIN_HIGH_DEFAULT     1
 ```
 
+## DS Map
+
+Default for [`ds_map_to_struct`](LKDsMap.md#ds_map_to_struct).
+
+```gml
+#macro LK_DS_MAP_TO_STRUCT_DESTROY_DEFAULT false
+```
+
 ## File
 
 Default for [`json_save`](LKFile.md#json_save).

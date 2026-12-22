@@ -4,6 +4,7 @@
 /// @returns {Bool}
 function rand_chance(chance, toggle_clamp = LK_RAND_CHANCE_CLAMP_DEFAULT)
 {
+    if ( toggle_clamp ) chance = clamp(chance, 0, 1);
     return ( random(1) <= chance );
 }
 
@@ -12,22 +13,21 @@ function rand_chance(chance, toggle_clamp = LK_RAND_CHANCE_CLAMP_DEFAULT)
 /// @returns {Real|Undefined}
 function rand_chance_ext()
 {
-	var _array = variable_clone(argument);
-	array_sort(_array, true);
 	if ( argument_count == 0 )
 	{
 		return undefined;
 	}
+	var _array = variable_clone(argument);
+	array_sort(_array, true);
 	var _roll = random(1);
-	var _index = 0;
 	for (var i = 0; i < argument_count; i++)
 	{
 		if ( _roll <= _array[i] )
 		{
-			_index = i;
+			return i;
 		}
 	}
-	return _index;
+	return argument_count - 1;
 }
 
 /// @desc Randomly returns either true or false.
@@ -91,6 +91,7 @@ function weighted_roll_snipe(array, indexes, strength = 1)
 	if ( !is_array(array) || !is_numeric(strength) || strength < 0 ) return undefined;
 	var length = array_length(array);
 	if ( length == 0 ) return undefined;
+	strength = floor(strength);
 	
 	if ( !is_array(indexes) ) indexes = [indexes];
 	
@@ -121,6 +122,7 @@ function weighted_roll_starve(array, indexes, strength = 1)
 	if ( !is_array(array) || !is_numeric(strength) || strength < 0 ) return undefined;
 	var length = array_length(array);
 	if ( length == 0 ) return undefined;
+	strength = floor(strength);
 	
 	if ( !is_array(indexes) ) indexes = [indexes];
 	

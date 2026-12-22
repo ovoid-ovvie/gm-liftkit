@@ -22,6 +22,17 @@
 #macro LK_AUDIO_PLAY_SOUND_RANGE_GAIN_LOW_DEFAULT    0.9
 #macro LK_AUDIO_PLAY_SOUND_RANGE_GAIN_HIGH_DEFAULT     1
 
+/////////////
+//         //
+//  DsMap  //
+//         //
+/////////////
+ 
+// Default value for function `ds_map_to_struct`
+// determining whether to destroy the map (true)
+// after converting or not (false)
+#macro LK_DS_MAP_TO_STRUCT_DESTROY_DEFAULT false
+
 ////////////
 //        //
 //  File  //
@@ -125,7 +136,7 @@
 
 // Default value for the maximum distance accepted by
 // the function `stringdist_find_closest_multi`
-#macro LK_STRINGIDST_FIND_CLOSEST_MULTI_THRESHOLD_DEFAULT 2
+#macro LK_STRINGDIST_FIND_CLOSEST_MULTI_THRESHOLD_DEFAULT 2
 
 // Default value for the suffix appended by the
 // function `string_truncate`

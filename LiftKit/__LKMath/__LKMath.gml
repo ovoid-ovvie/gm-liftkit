@@ -106,7 +106,7 @@ function multimax()
 		{
 			if ( argument[i] > _highest )
 			{
-				_highest = argument[i]
+				_highest = argument[i];
 			}
 		}
 		else
@@ -114,6 +114,7 @@ function multimax()
 			return undefined;
 		}
 	}
+	return _highest;
 }
 
 /// @desc Returns the lowest value from the supplied arguments. Arguments may be individual reals or arrays of reals. Returns undefined if no arguments are supplied or if a non-numeric argument is encountered.
@@ -150,7 +151,7 @@ function multimin()
 		{
 			if ( argument[i] < _lowest )
 			{
-				_lowest = argument[i]
+				_lowest = argument[i];
 			}
 		}
 		else
@@ -158,6 +159,7 @@ function multimin()
 			return undefined;
 		}
 	}
+	return _lowest;
 }
 
 /// @desc Returns the highest absolute value from the supplied arguments. Arguments may be individual reals or arrays of reals. Returns undefined if no arguments are supplied or if a non-numeric argument is encountered.
@@ -222,10 +224,10 @@ function abs_min()
 					{
 						lowest = abs(argument[i][j]);
 					}
-					else
-					{
-						return undefined;
-					}
+				}
+				else
+				{
+					return undefined;
 				}
 			}
 		}

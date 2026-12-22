@@ -49,7 +49,6 @@ function unique()
 /// @desc Checks if an object's frame is currently a target number.
 /// @param {Real} _frame
 /// @returns {Bool}
-/// @pure
 function frame(_frame)
 {
 	return ( floor(image_index) == _frame );
@@ -63,7 +62,7 @@ function surface_verify(surface, width, height)
 {
 	if ( surface_exists(surface) )
 	{
-		if ( surface_get_width(surface) == width || surface_get_height(surface) == height )
+		if ( surface_get_width(surface) == width && surface_get_height(surface) == height )
 		{
 			return surface;
 		}
